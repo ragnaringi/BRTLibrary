@@ -376,7 +376,6 @@ namespace BRTBase {
 			if (it != listeners.end()) {
 				DisconnectModulesCommand(*it);
 				listeners.erase(it);
-				it->reset();
 				return true;
 			}
 			return false;
