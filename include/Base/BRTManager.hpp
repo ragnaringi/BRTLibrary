@@ -99,7 +99,6 @@ namespace BRTBase {
 			}
 		}
 
-
 		/**
 		 * @brief Returns pointer to a listener found by its ID
 		 * @tparam T Listener class model
@@ -237,6 +236,22 @@ namespace BRTBase {
 				return nullptr;
 			}
 		}
+        
+        /**
+         * @brief Delete a listener model
+         * @param _listenerModelID Identifier of the listener model to be deleted
+         * @return Returns true in case the listener model could have been deleted.
+        */
+        bool RemoveListenerModel(std::string _listenerModelID) {
+            if (!setupModeActivated) { return false; }
+            auto it = std::find_if(listenerModels.begin(), listenerModels.end(), [&_listenerModelID](std::shared_ptr<BRTListenerModel::CListenerModelBase> & item) { return item->GetModelID() == _listenerModelID; });
+            if (it != listenerModels.end()) {
+                DisconnectModulesCommand(*it);
+                listenerModels.erase(it);
+                return true;
+            }
+            return false;
+        }
 
 		/**
 		 * @brief Returns pointer to a listener found by its ID
