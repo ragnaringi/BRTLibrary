@@ -372,10 +372,10 @@ namespace BRTBase {
 		*/
 		bool RemoveListener(std::string _listenerID) {
 			if (!setupModeActivated) { return false; }
-			auto it = std::find_if(listenerModels.begin(), listenerModels.end(), [&_listenerID](std::shared_ptr<BRTListenerModel::CListenerModelBase> & listenerItem) { return listenerItem->GetModelID() == _listenerID; });
-			if (it != listenerModels.end()) {
+			auto it = std::find_if(listeners.begin(), listeners.end(), [&_listenerID](std::shared_ptr<CListenerBase> & listenerItem) { return listenerItem->GetID() == _listenerID; });
+			if (it != listeners.end()) {
 				DisconnectModulesCommand(*it);
-				listenerModels.erase(it);
+				listeners.erase(it);
 				it->reset();
 				return true;
 			}
