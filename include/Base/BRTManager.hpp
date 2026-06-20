@@ -313,6 +313,22 @@ namespace BRTBase {
 				return nullptr;
 			}
 		}
+        
+        /**
+         * @brief Delete an environment model
+         * @param _environmentModelID Identifier of the environment model to be deleted
+         * @return Returns true in case the environment model could have been deleted.
+        */
+        bool RemoveEnvironmentModel(std::string _environmentModelID) {
+            if (!setupModeActivated) { return false; }
+            auto it = std::find_if(environmentModels.begin(), environmentModels.end(), [&_environmentModelID](std::shared_ptr<BRTEnvironmentModel::CEnviromentModelBase> & item) { return item->GetModelID() == _environmentModelID; });
+            if (it != environmentModels.end()) {
+                DisconnectModulesCommand(*it);
+                environmentModels.erase(it);
+                return true;
+            }
+            return false;
+        }
 
 		template <typename T>
 		std::shared_ptr<T> GetEnvironmentModel(const std::string & _environmentModelID) {			
