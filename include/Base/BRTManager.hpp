@@ -291,6 +291,26 @@ namespace BRTBase {
 		}
 
 		/**
+		 * @brief Delete a listener model
+		 * @note Sound sources must be disconnected from it first. If it is connected to a listener,
+		 * the listener keeps it, still connected, until the listener is removed.
+		 * @param _listenerModelID Identifier of the listener model to be deleted
+		 * @return Returns true in case the listener model could have been deleted.
+		*/
+		bool RemoveListenerModel(std::string _listenerModelID) {
+			if (!setupModeActivated) {
+				return false;
+			}
+			auto it = std::find_if(listenerModels.begin(), listenerModels.end(), [&_listenerModelID](std::shared_ptr<BRTListenerModel::CListenerModelBase> & listenerModelItem) { return listenerModelItem->GetModelID() == _listenerModelID; });
+			if (it != listenerModels.end()) {
+				DisconnectModulesCommand(*it);
+				listenerModels.erase(it);
+				return true;
+			}
+			return false;
+		}
+
+		/**
 		 * @brief Returns pointer to a listener found by its ID
 		 * @tparam T Listener class model
 		 * @param _listenerID listenerID
