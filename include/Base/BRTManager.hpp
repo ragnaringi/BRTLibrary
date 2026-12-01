@@ -371,6 +371,25 @@ namespace BRTBase {
 			}
 		}
 
+		/**
+		 * @brief Delete an environment model
+		 * @note Sound sources must be disconnected from it first.
+		 * @param _environmentModelID Identifier of the environment model to be deleted
+		 * @return Returns true in case the environment model could have been deleted.
+		*/
+		bool RemoveEnvironmentModel(std::string _environmentModelID) {
+			if (!setupModeActivated) {
+				return false;
+			}
+			auto it = std::find_if(environmentModels.begin(), environmentModels.end(), [&_environmentModelID](std::shared_ptr<BRTEnvironmentModel::CEnviromentModelBase> & environmentItem) { return environmentItem->GetModelID() == _environmentModelID; });
+			if (it != environmentModels.end()) {
+				DisconnectModulesCommand(*it);
+				environmentModels.erase(it);
+				return true;
+			}
+			return false;
+		}
+
 		template <typename T>
 		std::shared_ptr<T> GetEnvironmentModel(const std::string & _environmentModelID) {
 			return FindModel(environmentModels, _environmentModelID);
